@@ -2,3 +2,5 @@ openapi: 3.1.0
 info: { title: API de pagos Ruta Norte, version: 0.1.0 }
 paths:
   /cobros: { post: { summary: Crear cobro de un envío } }
+  /facturas/{id}: { get: { summary: Descargar factura del cobro } }
+  /cobros/{id}/estado: { get: { summary: Estado del cobro (pagado, rechazado, pendiente) } }
