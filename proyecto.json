@@ -25,12 +25,12 @@
       "fase": "f1",
       "dueno": "carla",
       "fecha_limite": "2026-11-18",
-      "estado": "pendiente",
-      "avance": 0,
+      "estado": "hecha",
+      "avance": 100,
       "bloqueada_por": [],
       "nota_bloqueo": null,
       "evidencia": { "rama": "carla/diseno-ui", "pr": null },
-      "ultimo_reporte": "2026-11-16"
+      "ultimo_reporte": "2026-11-27"
     },
     {
       "id": "t-contrato-api",
@@ -38,12 +38,12 @@
       "fase": "f1",
       "dueno": "luis",
       "fecha_limite": "2026-11-18",
-      "estado": "pendiente",
-      "avance": 0,
+      "estado": "hecha",
+      "avance": 100,
       "bloqueada_por": [],
       "nota_bloqueo": null,
       "evidencia": { "rama": "luis/contrato-api", "pr": null },
-      "ultimo_reporte": "2026-11-16"
+      "ultimo_reporte": "2026-11-27"
     },
     {
       "id": "t-api-pagos",
@@ -51,12 +51,12 @@
       "fase": "f2",
       "dueno": "luis",
       "fecha_limite": "2026-11-26",
-      "estado": "pendiente",
-      "avance": 0,
+      "estado": "en_progreso",
+      "avance": 50,
       "bloqueada_por": [],
       "nota_bloqueo": null,
       "evidencia": { "rama": "luis/api-pagos", "pr": null },
-      "ultimo_reporte": "2026-11-16"
+      "ultimo_reporte": "2026-11-27"
     },
     {
       "id": "t-pantalla-pagos",
@@ -64,12 +64,12 @@
       "fase": "f2",
       "dueno": "ana",
       "fecha_limite": "2026-11-30",
-      "estado": "pendiente",
-      "avance": 0,
+      "estado": "en_progreso",
+      "avance": 80,
       "bloqueada_por": [],
       "nota_bloqueo": null,
       "evidencia": { "rama": "ana/pantalla-pagos", "pr": null },
-      "ultimo_reporte": "2026-11-16"
+      "ultimo_reporte": "2026-11-27"
     },
     {
       "id": "t-integracion-pagos",
@@ -77,12 +77,12 @@
       "fase": "f2",
       "dueno": "ana",
       "fecha_limite": "2026-12-02",
-      "estado": "pendiente",
-      "avance": 0,
-      "bloqueada_por": [],
-      "nota_bloqueo": null,
+      "estado": "bloqueada",
+      "avance": 10,
+      "bloqueada_por": ["t-api-pagos"],
+      "nota_bloqueo": "Necesito el endpoint POST /cobros de Luis.",
       "evidencia": { "rama": "ana/integracion-pagos", "pr": null },
-      "ultimo_reporte": "2026-11-16"
+      "ultimo_reporte": "2026-11-27"
     },
     {
       "id": "t-design-system",
@@ -90,12 +90,12 @@
       "fase": "f2",
       "dueno": "carla",
       "fecha_limite": "2026-11-29",
-      "estado": "pendiente",
-      "avance": 0,
+      "estado": "en_progreso",
+      "avance": 75,
       "bloqueada_por": [],
       "nota_bloqueo": null,
       "evidencia": { "rama": "carla/design-system", "pr": null },
-      "ultimo_reporte": "2026-11-16"
+      "ultimo_reporte": "2026-11-28"
     },
     {
       "id": "t-errores-pago",
@@ -103,12 +103,12 @@
       "fase": "f2",
       "dueno": "carla",
       "fecha_limite": "2026-12-01",
-      "estado": "pendiente",
+      "estado": "bloqueada",
       "avance": 0,
-      "bloqueada_por": [],
-      "nota_bloqueo": null,
+      "bloqueada_por": ["t-api-pagos"],
+      "nota_bloqueo": "Necesito los códigos de error de rechazo de la API.",
       "evidencia": { "rama": "carla/errores-pago", "pr": null },
-      "ultimo_reporte": "2026-11-16"
+      "ultimo_reporte": "2026-11-28"
     },
     {
       "id": "t-qa-entrega",
@@ -121,7 +121,7 @@
       "bloqueada_por": [],
       "nota_bloqueo": null,
       "evidencia": { "rama": "luis/qa-entrega", "pr": null },
-      "ultimo_reporte": "2026-11-16"
+      "ultimo_reporte": "2026-11-27"
     }
   ]
 }
