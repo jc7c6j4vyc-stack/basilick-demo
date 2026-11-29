@@ -1,6 +1,6 @@
 // API de pagos del portal de Ruta Norte
 import express from 'express';
-import { crearCobro, ErrorCobro } from './cobros';
+import { crearCobro, estadoCobro, ErrorCobro } from './cobros';
 
 export const app = express();
 
@@ -24,6 +24,13 @@ app.post('/cobros', (req, res) => {
   }
 });
 
-app.get('/cobros/:id/estado', async (req, res) =>
-  res.json(await estadoCobro(req.params.id)),
-);
+app.get('/cobros/:id/estado', (req, res) => {
+  const cobro = estadoCobro(req.params.id);
+  if (!cobro) {
+    return res.status(404).json({
+      codigo: 'COBRO_NO_ENCONTRADO',
+      mensaje: 'No existe el cobro solicitado.',
+    });
+  }
+  return res.json({ id: cobro.id, estado: cobro.estado });
+});
