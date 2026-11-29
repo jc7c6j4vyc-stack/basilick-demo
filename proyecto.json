@@ -51,12 +51,12 @@
       "fase": "f2",
       "dueno": "luis",
       "fecha_limite": "2026-11-26",
-      "estado": "en_progreso",
-      "avance": 50,
+      "estado": "hecha",
+      "avance": 100,
       "bloqueada_por": [],
       "nota_bloqueo": null,
       "evidencia": { "rama": "luis/api-pagos", "pr": null },
-      "ultimo_reporte": "2026-11-27"
+      "ultimo_reporte": "2026-11-28"
     },
     {
       "id": "t-pantalla-pagos",
