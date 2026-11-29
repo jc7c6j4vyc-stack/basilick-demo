@@ -1,3 +1,4 @@
+
 import { randomUUID } from 'node:crypto';
 
 export interface Cobro {
@@ -6,6 +7,8 @@ export interface Cobro {
   monto: number;
   estado: 'pendiente' | 'pagado' | 'rechazado';
 }
+
+const cobros = new Map<string, Cobro>();
 
 export interface SolicitudCobro {
   envio: string;
@@ -57,10 +60,17 @@ export function crearCobro(valor: unknown): Cobro {
     throw new ErrorCobro('PAGO_RECHAZADO', 402, 'El pago fue rechazado por la pasarela simulada.');
   }
 
-  return {
+  const cobro: Cobro = {
     id: randomUUID(),
     envio: valor.envio.trim(),
     monto: valor.monto,
     estado: 'pendiente',
   };
+
+  cobros.set(cobro.id, cobro);
+  return cobro;
+}
+
+export function estadoCobro(id: string): Cobro | undefined {
+  return cobros.get(id);
 }
