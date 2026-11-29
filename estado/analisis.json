@@ -1,31 +1,31 @@
 {
-  "generado": "2026-11-29T00:34:33.730Z",
-  "commit_analizado": "0b33bf9",
+  "generado": "2026-11-29T00:50:40.587Z",
+  "commit_analizado": "ecc1f7f",
   "modelo": "claude-sonnet-5-5",
-  "rondas": 3,
-  "estado_general": "en_riesgo",
-  "resumen": "La fase f2 (Construcción) tiene 0% de probabilidad de llegar al 2026-12-04, con p50 2026-12-07 y p85 2026-12-08. Ese es el compromiso con Ruta Norte. Luis desbloqueó POST /cobros con los commits 9d543a0 y 0330c2f del 2026-11-29 UTC, pero no hay PR ni merge. Por eso Ana y Carla siguen reportándose bloqueadas, y a Ana se le suma una pantalla de pagos sin commits desde el 2026-11-24.",
+  "rondas": 2,
+  "estado_general": "atrasado",
+  "resumen": "La fase f2 (Construcción, límite 2026-12-04) tiene solo 3% de probabilidad de llegar a tiempo; p50 es 2026-12-07 y p85 2026-12-09. Luis marcó t-api-pagos como hecha, pero el trabajo lo hizo la cuenta git 4radM, no Luis Ramírez. El PR #1 se fusionó sin revisiones y con un defecto conocido. Ana y Carla siguen bloqueadas por esa API, y Ana lleva 4 días sin commits en su pantalla.",
   "incongruencias": [
-    {
-      "persona": "ana",
-      "tarea": "t-pantalla-pagos",
-      "reportado": "80% de avance, en progreso (reporte 2026-11-27)",
-      "evidencia": "Rama ana/pantalla-pagos con 5 commits. El último es c51d8b7 del 2026-11-24, 'ajusta estilos del header', es decir, cosmética. No hay PR. Los commits anteriores (maqueta, lista de envíos, total a pagar) cubren la lista, no el formulario de pago.",
-      "lectura": "El 80% no está respaldado: 4 días sin commits y sin PR. El último trabajo fue de estilos y no de funcionalidad. Es probable que el avance real sea menor o que haya trabajo local sin subir."
-    },
     {
       "persona": "luis",
       "tarea": "t-api-pagos",
-      "reportado": "100%, hecha (reporte 2026-11-28)",
-      "evidencia": "Los commits 9d543a0 (src/api/cobros.ts) y 0330c2f (src/api/servidor.ts) son del 2026-11-29T00:07 y 00:08 UTC. Implementan POST /cobros con códigos de error (SOLICITUD_INVALIDA, ENVIO_REQUERIDO, MONTO_INVALIDO, PAGO_RECHAZADO). Los firma el autor '4radM', no 'Luis Ramírez'. No hay PR ni revisión. La pasarela es simulada. En lo que revisé no hay endpoint ni código de facturas, aunque la tarea es 'cobros y facturas'.",
-      "lectura": "El trabajo de POST /cobros es real y corresponde a la tarea, pero el 100% está sobrestimado. No hay evidencia de la parte de facturas, y la compuerta de f2 exige descargar la factura. El autor '4radM' parece otra identidad git de Luis. Hay que confirmarlo. Sin PR, nadie más puede usar el código."
+      "reportado": "Hecha al 100%. Reporte del 2026-11-28: POST /cobros implementado, sin bloqueos.",
+      "evidencia": "Los commits 9d543a0, 0330c2f, 8c44bc5 y 0577bd8 (2026-11-29T00:07 a 00:46Z) son de la cuenta 4radM, no de Luis Ramírez. El último commit de Luis es 8e4a1e2 (2026-11-26, 'valida payload de cobro (sin terminar)'). El PR #1 es de 4radM, se fusionó sin revisiones (0) y su descripción admite que servidor.ts llama a estadoCobro() sin que esté definida. No revisé el diff de 0577bd8, que parece resolver esa función.",
+      "lectura": "El avance se cerró con trabajo de otra identidad git y sin revisión. Puede ser Luis con otra cuenta o un tercero. No se puede confirmar que la API funcione de punta a punta. 'Hecha' es dudoso hasta verificar la rama fusionada. Además, los errores de rechazo son simulados y no hay pasarela real."
+    },
+    {
+      "persona": "ana",
+      "tarea": "t-pantalla-pagos",
+      "reportado": "80% de avance, reporte del 2026-11-27.",
+      "evidencia": "Último commit c51d8b7 (2026-11-24, 'ajusta estilos del header'). Son 4 días sin commits y no hay PR. Los commits anteriores son de maqueta y lista de envíos.",
+      "lectura": "El 80% no está respaldado por la actividad reciente. El último commit es solo de estilos. Vence el 2026-11-30."
     },
     {
       "persona": "ana",
       "tarea": "t-integracion-pagos",
-      "reportado": "Bloqueada por t-api-pagos, a la espera del POST /cobros (reporte 2026-11-27)",
-      "evidencia": "El POST /cobros existe en luis/api-pagos desde el commit 0330c2f (2026-11-29 UTC). No hay PR ni merge. Ana tiene 2 commits en su rama, el último b391abc del 2026-11-23.",
-      "lectura": "El bloqueo ya está resuelto en la rama de Luis, pero Ana aún no lo sabe. Sin PR, no puede consumirlo de forma limpia."
+      "reportado": "Bloqueada por t-api-pagos, esperando POST /cobros.",
+      "evidencia": "Último commit b391abc (2026-11-23). POST /cobros ya está fusionado en luis/api-pagos (PR #1), pero Ana no ha retomado la tarea.",
+      "lectura": "El bloqueo ya no parece vigente, aunque el plan sigue marcándolo. Ana debe verificar y desbloquearse."
     }
   ],
   "dependencias": [
@@ -39,66 +39,66 @@
         "t-integracion-pagos",
         "t-errores-pago"
       ],
-      "impacto": "El endpoint y los códigos de rechazo existen en luis/api-pagos pero no están integrados, porque no hay PR. Mientras no se integren, Ana (vence 2026-12-02) y Carla (vence 2026-12-01) siguen bloqueadas. Los códigos de error ya definidos son los que Carla necesita. Esto presiona toda la fase f2."
+      "impacto": "Luis bloquea a dos personas. Ana necesita POST /cobros y Carla necesita los códigos de error de rechazo. Ambas tareas vencen el 2026-12-02 y el 2026-12-01 y cierran la compuerta de f2. Los códigos de rechazo ya están en el commit 0330c2f, así que el bloqueo es solo de comunicación y verificación."
     }
   ],
   "riesgo_fases": [
     {
       "fase": "f2",
       "fecha_limite": "2026-12-04",
-      "probabilidad_a_tiempo": 0,
+      "probabilidad_a_tiempo": 0.03,
       "p50": "2026-12-07",
-      "p85": "2026-12-08",
+      "p85": "2026-12-09",
       "proyeccion": "2026-12-07",
-      "por_que": "El avance promedio es de 53%. t-integracion-pagos va en 10% y t-errores-pago en 0%, sin rama creada. t-pantalla-pagos no tiene commits desde el 2026-11-24. El desbloqueo de la API no está integrado y la parte de facturas no tiene evidencia. La proyección sobrepasa en 3 días hábiles la fecha comprometida con el cliente, y eso pone en riesgo f3 (2026-12-11)."
+      "por_que": "Avance promedio de 53%. Quedan por hacer la integración (10%), las pantallas de error (0%, sin rama) y el cierre de la pantalla de pagos, que no avanza desde 2026-11-24. La compuerta exige un pago y una factura de punta a punta en staging, fecha comprometida con Ruta Norte. Un retraso de f2 comprime f3, que vence el 2026-12-11."
     }
   ],
   "necesitan_ayuda": [
     {
       "persona": "ana",
-      "por_que": "Lleva 4 días sin commits en la pantalla de pagos, el avance reportado no tiene respaldo y su integración depende de la API.",
-      "sugerencia": "Pedirle que suba su trabajo actual, que abra un PR de borrador y que retome la integración en cuanto Luis publique el PR de la API."
+      "por_que": "4 días sin commits en la pantalla, avance no respaldado y la integración parada.",
+      "sugerencia": "Que retome la integración hoy con POST /cobros ya disponible y cierre la pantalla de pagos. Si hay otro obstáculo, que lo diga."
     },
     {
       "persona": "luis",
-      "por_que": "Concentra el bloqueo de dos personas, tiene la parte de facturas sin evidencia y es dueño de QA y release, que aún no tiene rama.",
-      "sugerencia": "Abrir hoy el PR de luis/api-pagos, pedir revisión rápida y priorizar el endpoint de facturas. Valorar apoyo para la revisión y la preparación de QA."
+      "por_que": "Su tarea bloqueadora se cerró con otra identidad git, sin revisión y con un defecto conocido. Además es dueño de QA y release.",
+      "sugerencia": "Pedir una revisión cruzada del PR #1 y que confirme quién es 4radM. Después debe publicar el contrato de errores a Ana y Carla."
     }
   ],
   "avisos": [
     {
       "orden": 1,
-      "a": "luis",
+      "a": "ana",
       "tipo": "persona",
-      "mensaje": "Luis, tu SI y tú: los commits 9d543a0 y 0330c2f dejan POST /cobros con códigos de error, pero no hay PR y están firmados por '4radM', no por Luis Ramírez. Abre hoy el PR de luis/api-pagos y pide revisión a Ana y Carla. Confirma si '4radM' es tu identidad y alinea el autor git. Aclara dónde están las facturas, porque la tarea t-api-pagos dice 'cobros y facturas' y la compuerta de f2 exige descargar la factura. Si no están hechas, baja el avance real. Avisa a Ana y a Carla de que ya están desbloqueadas.",
+      "mensaje": "Ana, tu SI detectó que POST /cobros ya está fusionado (PR #1) y que tu integración sigue marcada como bloqueada. Revisa la rama luis/api-pagos, desbloquea t-integracion-pagos y retómala hoy. Actualiza también el avance real de t-pantalla-pagos: el último commit es del 2026-11-24 y no hay PR.",
       "condicion": ""
     },
     {
       "orden": 2,
-      "a": "ana",
+      "a": "luis",
       "tipo": "persona",
-      "mensaje": "Ana, tu SI y tú: el POST /cobros ya existe en luis/api-pagos (commit 0330c2f), así que puedes retomar t-integracion-pagos en cuanto salga el PR. Tu pantalla de pagos reporta 80%, pero el último commit útil es del 2026-11-24 y no hay PR. Sube lo que tengas y abre un PR de borrador. Actualiza el porcentaje real y quita el bloqueo si ya puedes avanzar.",
+      "mensaje": "Luis, tu SI detectó que los commits finales de t-api-pagos son de la cuenta 4radM y no de Luis Ramírez. El PR #1 se fusionó sin revisión y avisa que estadoCobro() no estaba definida. Confirma quién lo hizo, verifica que el servidor arranque y pide revisión. Avisa a Ana y Carla de que POST /cobros y los códigos de rechazo ya están disponibles.",
       "condicion": ""
     },
     {
       "orden": 3,
       "a": "carla",
       "tipo": "persona",
-      "mensaje": "Carla, tu SI y tú: Luis ya definió los códigos de rechazo (SOLICITUD_INVALIDA, ENVIO_REQUERIDO, MONTO_INVALIDO, PAGO_RECHAZADO con HTTP 402) en el commit 9d543a0. Crea la rama carla/errores-pago y empieza las pantallas de error con esos códigos. Termina el design system, que vence el 2026-11-29. Tu componente Estado ya cubre rechazado.",
+      "mensaje": "Carla, tu SI detectó que los códigos de error de rechazo ya están en el commit 0330c2f de luis/api-pagos. Crea la rama carla/errores-pago y empieza t-errores-pago, que vence el 2026-12-01. Sigue con el design system, que va al día.",
       "condicion": ""
     },
     {
       "orden": 4,
       "a": "gerencia",
       "tipo": "gerencia",
-      "mensaje": "f2 proyecta p50 2026-12-07 y p85 2026-12-08, contra el compromiso del 2026-12-04, con 0% de probabilidad a tiempo. La causa inmediata es que el código de la API de Luis no está integrado (sin PR) y que Ana lleva 4 días sin commits. Conviene avisar a Ruta Norte de un posible desfase de 1 a 2 días hábiles, o recortar alcance, y asegurar la revisión del PR de la API.",
-      "condicion": "Si en 24 h no hay PR de luis/api-pagos ni commits nuevos de Ana en ana/integracion-pagos o ana/pantalla-pagos."
+      "mensaje": "f2 tiene 3% de probabilidad de llegar al 2026-12-04 (p50 2026-12-07, p85 2026-12-09). La API de pagos se cerró con commits de la cuenta 4radM y un PR sin revisiones. Ana y Carla dependen de ella y Ana no avanza desde el 2026-11-24. Conviene decidir si se negocia con Ruta Norte la compuerta de staging o se refuerza el equipo.",
+      "condicion": "Si en 24 h no hay commits de Ana en t-integracion-pagos ni revisión del PR #1, escalar y renegociar la fecha de f2."
     }
   ],
   "va_bien": [
     {
       "persona": "carla",
-      "por_que": "carla/design-system tiene 9 commits constantes, el último 9aeee36 del 2026-11-28, y los componentes corresponden a la tarea. Va al 75% con vencimiento el 2026-11-29. Su único problema, t-errores-pago, depende de la API."
+      "por_que": "t-design-system está al 75% con 9 commits y el último es del 2026-11-28 (9aeee36, 'estado vacío'). t-diseno-ui está cerrada y aprobada. Solo debe arrancar t-errores-pago."
     }
   ],
   "evidencia_revisada": [
@@ -113,24 +113,14 @@
       "hallazgo": "5 commits; último c51d8b7 el 2026-11-24"
     },
     {
+      "herramienta": "ver_pr",
+      "objetivo": "#1 Implementa el endpoint de cobros",
+      "hallazgo": "merged, 0 revisiones, actualizado 2026-11-29"
+    },
+    {
       "herramienta": "ver_commits",
       "objetivo": "luis/api-pagos",
-      "hallazgo": "7 commits; último 0330c2f el 2026-11-29"
-    },
-    {
-      "herramienta": "ver_commits",
-      "objetivo": "carla/design-system",
-      "hallazgo": "9 commits; último 9aeee36 el 2026-11-28"
-    },
-    {
-      "herramienta": "leer_diff",
-      "objetivo": "0330c2f (termina POST de cobros con errores de rechazo)",
-      "hallazgo": "src/api/servidor.ts"
-    },
-    {
-      "herramienta": "leer_diff",
-      "objetivo": "9d543a0 (termina POST de cobros con errores de rechazo)",
-      "hallazgo": "src/api/cobros.ts"
+      "hallazgo": "9 commits; último 0577bd8 el 2026-11-29"
     }
   ],
   "senales": {
@@ -184,10 +174,13 @@
         "fecha_limite": "2026-11-26",
         "rama": "luis/api-pagos",
         "rama_existe": true,
-        "commits_total": 7,
+        "commits_total": 9,
         "ultimo_commit": "2026-11-28",
         "dias_sin_commit": 0,
-        "pr": null,
+        "pr": {
+          "numero": 1,
+          "estado": "merged"
+        },
         "vencida": false,
         "dias_vencida": 0,
         "bloqueada_por": [],
@@ -321,9 +314,9 @@
         "avance_promedio": 53,
         "proyeccion": "2026-12-07",
         "en_riesgo": true,
-        "probabilidad_a_tiempo": 0,
+        "probabilidad_a_tiempo": 0.03,
         "p50": "2026-12-07",
-        "p85": "2026-12-08",
+        "p85": "2026-12-09",
         "dias_historial": 10,
         "advertencia_prediccion": null
       },
